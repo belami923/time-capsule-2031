@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Prediction About AI — Time Capsule (March 2026)</title>
+  <meta name="description" content="David's bold prediction about Claude Code and the future of AI coding tools. Sealed March 2026. To be opened March 2031.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface-2: #1a1a26;
+      --border: #2a2a3a;
+      --text: #e8e8f0;
+      --text-dim: #8888a0;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.3);
+      --green: #22c55e;
+      --red: #ef4444;
+      --orange: #f59e0b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: var(--max-opacity); }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      animation: pulse-border 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-border {
+      0%, 100% { border-color: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { border-color: rgba(99,102,241,0.6); box-shadow: 0 0 20px 4px var(--accent-glow); }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #e8e8f0 0%, #6366f1 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      max-width: 550px;
+      margin-bottom: 3rem;
+    }
+
+    .countdown-container {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .countdown-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.8rem;
+      min-width: 100px;
+      backdrop-filter: blur(10px);
+    }
+
+    .countdown-block .number {
+      font-family: 'Space Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .countdown-block .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      animation: bounce 2s ease-in-out infinite;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .scroll-hint svg {
+      width: 24px; height: 24px;
+      stroke: var(--text-dim);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* Sections */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    /* iMessage recreation */
+    .imessage-window {
+      background: #1c1c1e;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #3a3a3c;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .imessage-header {
+      background: #2c2c2e;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid #3a3a3c;
+    }
+
+    .imessage-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5856d6, #007aff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: white;
+    }
+
+    .imessage-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .imessage-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .imessage-timestamp {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #8e8e93;
+      padding: 0.75rem 0;
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      align-self: flex-start;
+      background: #3a3a3c;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble + .bubble {
+      border-top-left-radius: 4px;
+    }
+
+    .bubble:last-of-type {
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Prediction breakdown */
+    .breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .claim {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .claim:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .claim::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+    }
+
+    .claim-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .claim h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .claim p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .claim .the-quote {
+      color: var(--text-dim);
+      font-style: italic;
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .verdict-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.15);
+      color: var(--orange);
+      border: 1px solid rgba(245,158,11,0.3);
+      margin-top: 1rem;
+    }
+
+    /* Verdict section */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      margin: 0 auto;
+    }
+
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(168,85,247,0.1));
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .verdict-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .verdict-box p {
+      color: var(--text-dim);
+    }
+
+    .verdict-box .open-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+
+    .questions {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .questions h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    .questions ol {
+      padding-left: 1.2rem;
+    }
+
+    .questions li {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    .footer .seal {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .countdown-container { gap: 0.75rem; }
+      .countdown-block { min-width: 70px; padding: 0.8rem 1rem; }
+      .countdown-block .number { font-size: 1.8rem; }
+      .bubble { max-width: 92%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Time Capsule — Sealed March 2026</div>
+  <h1>Will Claude Code<br>Survive?</h1>
+  <p>A bold prediction from David to Mike about the future of AI coding tools. To be opened in 5 years.</p>
+
+  <div class="countdown-container" id="countdown">
+    <div class="countdown-block"><div class="number" id="cd-years">-</div><div class="label">Years</div></div>
+    <div class="countdown-block"><div class="number" id="cd-days">-</div><div class="label">Days</div></div>
+    <div class="countdown-block"><div class="number" id="cd-hours">-</div><div class="label">Hours</div></div>
+    <div class="countdown-block"><div class="number" id="cd-min">-</div><div class="label">Minutes</div></div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to read the prediction</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- THE MESSAGE -->
+<section class="section">
+  <div class="section-label">The Original Message</div>
+  <h2>Sent March 16, 2026 at 6:16 AM</h2>
+
+  <div class="imessage-window">
+    <div class="imessage-header">
+      <div class="imessage-avatar">M</div>
+      <div class="imessage-name">Mike</div>
+    </div>
+    <div class="imessage-body">
+      <div class="imessage-timestamp">Yesterday 6:16 AM</div>
+      <div class="bubble">
+        This is a very random take I just need to tell someone smart who in 5 years can share this screenshot.
+      </div>
+      <div class="bubble">
+        Claude will make $200/mo the normal for coding AI. But in 5 years, 2nm chips and optimized smaller models will perform well enough that laptops will justify $5k (as ROI) and Claude code will die.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE BREAKDOWN -->
+<section class="section">
+  <div class="section-label">Breaking It Down</div>
+  <h2>Four Testable Claims</h2>
+
+  <div class="breakdown">
+    <div class="claim">
+      <div class="claim-number">Claim 01</div>
+      <h3>$200/mo Becomes the Standard</h3>
+      <div class="the-quote">"Claude will make $200/mo the normal for coding AI."</div>
+      <p>AI coding assistants will converge around a ~$200/month price point as the industry standard.</p>
+      <div class="verdict-tag">TBD — Check in 2031</div>
+    </div>
+
+    <div class="claim">
+      <div class="claim-number">Claim 02</div>
+      <h3>2nm Chips Change Everything</h3>
+      <div class="the-quote">"2nm chips and optimized smaller models..."</div>
+      <p>Semiconductor manufacturing will advance to 2nm (or smaller), enabling dramatically more powerful on-device AI inference.</p>
+      <div class="verdict-tag">TBD — Check in 2031</div>
+    </div>
+
+    <div class="claim">
+      <div class="claim-number">Claim 03</div>
+      <h3>$5K Laptops Become Worth It</h3>
+      <div class="the-quote">"...laptops will justify $5k (as ROI)"</div>
+      <p>Developers will pay premium prices for laptops that can run AI models locally, because the ROI of not paying cloud subscriptions will justify the hardware cost.</p>
+      <div class="verdict-tag">TBD — Check in 2031</div>
+    </div>
+
+    <div class="claim">
+      <div class="claim-number">Claim 04</div>
+      <h3>Claude Code Will Die</h3>
+      <div class="the-quote">"...and Claude code will die."</div>
+      <p>Cloud-based AI coding tools like Claude Code will become obsolete as on-device alternatives match or exceed their capabilities.</p>
+      <div class="verdict-tag">TBD — Check in 2031</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE VERDICT -->
+<section class="section">
+  <div class="section-label">The Verdict</div>
+  <h2>To Be Judged</h2>
+
+  <div class="verdict-box">
+    <h3>Open This Time Capsule On</h3>
+    <div class="open-date">March 16, 2031</div>
+    <p>Five years from the day the message was sent.<br>Come back and see if David was right.</p>
+  </div>
+
+  <div class="questions">
+    <h3>Questions to answer in 2031:</h3>
+    <ol>
+      <li>What does AI coding cost per month? Is $200/mo still the norm?</li>
+      <li>What's the state of chip manufacturing? Are we at 2nm or beyond?</li>
+      <li>Are developers running competitive AI models locally on their laptops?</li>
+      <li>Does Claude Code still exist?</li>
+      <li>Was David right, or was this just a random hot take at 6 AM?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Sealed on March 17, 2026 — by David &amp; Mike</p>
+  <p class="seal">// THIS PAGE WAS BUILT BY CLAUDE CODE — THE VERY TOOL PREDICTED TO DIE //</p>
+</footer>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 150; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+    star.style.setProperty('--max-opacity', (0.3 + Math.random() * 0.7));
+    star.style.animationDelay = Math.random() * 4 + 's';
+    if (Math.random() > 0.8) {
+      star.style.width = '3px';
+      star.style.height = '3px';
+    }
+    starsEl.appendChild(star);
+  }
+
+  // Countdown to March 16, 2031
+  const target = new Date('2031-03-16T06:16:00').getTime();
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-years').textContent = '0';
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-min').textContent = '0';
+      return;
+    }
+
+    const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+    const remaining = diff - years * 1000 * 60 * 60 * 24 * 365.25;
+    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById('cd-years').textContent = years;
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = hours;
+    document.getElementById('cd-min').textContent = minutes;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.claim, .verdict-box, .questions, .imessage-window').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
