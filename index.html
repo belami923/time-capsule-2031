@@ -3,219 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Prediction About AI — Time Capsule (March 2026)</title>
+  <title>Will Claude Code Survive? — A Time Capsule</title>
   <meta name="description" content="Mike's bold prediction about Claude Code and the future of AI coding tools. Sealed March 2026. To be opened March 2031.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #091439;
-      --navy-deep: #060e22;
-      --navy-light: #0f1d4a;
-      --light-bg: #f5f5f5;
+      --foreground: #091439;
+      --muted: #4a5280;
+      --body-text: #3d4566;
       --white: #ffffff;
-      --text-dark: #091439;
-      --text-muted: #6b7280;
-      --text-light: rgba(255,255,255,0.7);
-      --border-light: rgba(255,255,255,0.12);
-      --border-dark: #e5e7eb;
-      --accent: #3b82f6;
+      --gray: #f6f6f6;
+      --border-light: #e2e4ea;
+      --border-dark: rgba(255,255,255,0.1);
+      --text-on-dark: rgba(255,255,255,0.7);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: var(--light-bg);
-      color: var(--text-dark);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--foreground);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: calc(100% - 280px);
+      max-width: 1100px;
+      font-size: 14px;
+    }
+
+    .nav-brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ── HERO (light) ── */
+    .hero {
+      background: var(--white);
+      padding: 160px 24px 128px;
+      text-align: left;
       max-width: 1152px;
       margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    /* Hero — dark navy section */
-    .hero {
-      background: var(--navy-deep);
-      color: white;
-      padding: 8rem 2rem 6rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 70%);
-      pointer-events: none;
     }
 
     .hero-badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 0.5rem 1.5rem;
+      color: var(--muted);
+      border: 1px solid var(--border-light);
+      padding: 8px 20px;
       border-radius: 999px;
-      margin-bottom: 3rem;
+      margin-bottom: 40px;
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 1.5rem;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--foreground);
+      margin-bottom: 32px;
+      max-width: 700px;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--text-light);
-      max-width: 520px;
-      margin: 0 auto 3.5rem;
+    .hero-body {
+      font-size: 18px;
+      color: var(--body-text);
+      max-width: 600px;
       line-height: 1.7;
+      margin-bottom: 48px;
     }
 
-    .countdown {
+    .hero-countdown {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .countdown-item {
-      background: rgba(255,255,255,0.05);
+    .cd-block {
+      background: var(--gray);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 1.25rem 2rem;
-      min-width: 110px;
+      border-radius: 12px;
+      padding: 20px 28px;
+      min-width: 100px;
+      text-align: center;
     }
 
-    .countdown-item .num {
-      font-size: 2.5rem;
-      font-weight: 700;
+    .cd-block .num {
+      font-size: 36px;
+      font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1;
+      color: var(--foreground);
     }
 
-    .countdown-item .unit {
-      font-size: 0.65rem;
+    .cd-block .unit {
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-light);
-      margin-top: 0.4rem;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
-    /* Light section */
-    .section-light {
-      background: var(--light-bg);
-      padding: 6rem 2rem;
+    /* ── SECTION: white ── */
+    .sec-white {
+      background: var(--white);
+      padding: 128px 24px;
     }
 
-    .section-light .section-inner {
+    /* ── SECTION: gray ── */
+    .sec-gray {
+      background: var(--gray);
+      padding: 128px 24px;
+    }
+
+    /* ── SECTION: dark ── */
+    .sec-dark {
+      background: var(--foreground);
+      color: white;
+      padding: 128px 24px;
+    }
+
+    .sec-inner {
       max-width: 1152px;
       margin: 0 auto;
     }
 
-    .section-label {
-      font-size: 0.7rem;
+    /* ── LABEL ── */
+    .label {
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
 
-    .section-light h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
+    .sec-dark .label {
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── HEADINGS ── */
+    .h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
       letter-spacing: -0.025em;
-      margin-bottom: 1rem;
-      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 16px;
     }
 
-    .section-light .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 600px;
+    .subtitle {
+      font-size: 18px;
+      color: var(--body-text);
+      max-width: 560px;
       line-height: 1.7;
-      margin-bottom: 3rem;
+      margin-bottom: 56px;
     }
 
-    /* iMessage card */
-    .imessage-card {
+    .sec-dark .subtitle {
+      color: var(--text-on-dark);
+    }
+
+    /* ── iMESSAGE CARD ── */
+    .msg-card {
       background: var(--white);
-      border: 1px solid var(--border-dark);
-      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
       overflow: hidden;
-      max-width: 580px;
-      margin: 0 auto;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-width: 560px;
     }
 
-    .imessage-header {
-      background: #f9fafb;
-      padding: 1rem 1.5rem;
+    .msg-head {
+      padding: 16px 20px;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      border-bottom: 1px solid var(--border-dark);
+      gap: 10px;
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .imessage-avatar {
-      width: 34px; height: 34px;
+    .msg-avatar {
+      width: 32px; height: 32px;
       border-radius: 50%;
-      background: var(--navy);
+      background: var(--foreground);
+      color: white;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 600;
-      font-size: 0.8rem;
-      color: white;
+      font-size: 13px;
     }
 
-    .imessage-name {
+    .msg-name {
       font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text-dark);
+      font-size: 14px;
     }
 
-    .imessage-body {
-      padding: 1.5rem;
+    .msg-body {
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 6px;
     }
 
-    .imessage-ts {
+    .msg-ts {
       text-align: center;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      padding: 0.5rem 0 0.75rem;
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 10px;
     }
 
     .bubble {
-      max-width: 82%;
-      padding: 0.7rem 1rem;
+      max-width: 80%;
+      padding: 10px 14px;
       border-radius: 18px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      align-self: flex-start;
+      font-size: 15px;
+      line-height: 1.45;
       background: #e9e9eb;
       color: #000;
+      align-self: flex-start;
       border-bottom-left-radius: 4px;
     }
 
@@ -223,287 +254,264 @@
       border-top-left-radius: 4px;
     }
 
-    /* Dark section */
-    .section-dark {
-      background: var(--navy);
-      color: white;
-      padding: 6rem 2rem;
-    }
-
-    .section-dark .section-inner {
-      max-width: 1152px;
-      margin: 0 auto;
-    }
-
-    .section-dark h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 1rem;
-    }
-
-    .section-dark .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-light);
-      max-width: 600px;
-      line-height: 1.7;
-      margin-bottom: 3rem;
-    }
-
-    .section-dark .section-label {
-      color: rgba(255,255,255,0.4);
-    }
-
-    /* Claims grid */
+    /* ── CLAIMS GRID (dark section) ── */
     .claims-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
     }
 
-    .claim-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border-light);
-      border-radius: 20px;
-      padding: 2rem;
-      transition: border-color 0.3s;
+    .claims-grid .claim:last-child {
+      grid-column: 1;
     }
 
-    .claim-card:hover {
-      border-color: rgba(255,255,255,0.25);
+    .claim {
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 32px;
     }
 
     .claim-num {
-      font-size: 0.65rem;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin-bottom: 1rem;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 20px;
     }
 
-    .claim-card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
+    .claim h3 {
+      font-size: 24px;
+      font-weight: 600;
       letter-spacing: -0.01em;
+      margin-bottom: 12px;
     }
 
-    .claim-card .quote {
-      font-size: 0.88rem;
-      color: var(--text-light);
+    .claim .quote {
+      font-size: 15px;
+      color: var(--text-on-dark);
       font-style: italic;
-      border-left: 2px solid rgba(255,255,255,0.15);
-      padding-left: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 12px;
     }
 
-    .claim-card p {
-      font-size: 0.88rem;
-      color: var(--text-light);
+    .claim p {
+      font-size: 15px;
+      color: var(--text-on-dark);
       line-height: 1.6;
     }
 
-    .tbd-tag {
-      display: inline-block;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(59,130,246,0.15);
-      color: #60a5fa;
-      border: 1px solid rgba(59,130,246,0.25);
-      margin-top: 1.25rem;
-    }
-
-    /* Verdict — light section */
+    /* ── VERDICT CARD ── */
     .verdict-card {
       background: var(--white);
-      border: 1px solid var(--border-dark);
-      border-radius: 20px;
-      padding: 3.5rem;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 56px 48px;
       text-align: center;
-      max-width: 650px;
-      margin: 0 auto 2rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      max-width: 640px;
+      margin: 0 auto 24px;
     }
 
-    .verdict-card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
+    .verdict-card .vc-label {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    .verdict-card .date {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 700;
-      color: var(--navy);
+    .verdict-card .vc-date {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
       letter-spacing: -0.025em;
-      margin: 0.75rem 0;
+      color: var(--foreground);
+      line-height: 1;
+      margin-bottom: 12px;
     }
 
-    .verdict-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .verdict-card .vc-sub {
+      font-size: 16px;
+      color: var(--body-text);
     }
 
     .questions-card {
       background: var(--white);
-      border: 1px solid var(--border-dark);
-      border-radius: 20px;
-      padding: 2.5rem;
-      max-width: 650px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 640px;
       margin: 0 auto;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
 
     .questions-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 1.25rem;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
 
     .questions-card ol {
-      padding-left: 1.25rem;
+      padding-left: 20px;
     }
 
     .questions-card li {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 0.6rem;
-      line-height: 1.5;
+      font-size: 15px;
+      color: var(--body-text);
+      margin-bottom: 10px;
+      line-height: 1.6;
     }
 
-    /* Footer — dark */
+    /* ── FOOTER (dark) ── */
     .footer {
-      background: var(--navy-deep);
+      background: #030810;
       color: white;
       text-align: center;
-      padding: 4rem 2rem;
+      padding: 80px 24px;
     }
 
     .footer p {
-      color: var(--text-light);
-      font-size: 0.85rem;
+      font-size: 15px;
+      color: var(--text-on-dark);
     }
 
     .footer .seal {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.3);
-      margin-top: 1rem;
+      font-size: 11px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-top: 16px;
     }
 
-    /* Responsive */
-    @media (max-width: 640px) {
-      .hero { padding: 5rem 1.5rem 4rem; }
-      .countdown-item { min-width: 72px; padding: 1rem 1.2rem; }
-      .countdown-item .num { font-size: 1.8rem; }
-      .bubble { max-width: 90%; }
+    /* ── CTA BUTTON ── */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--foreground);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-radius 0.5s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .cta:hover {
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(9,20,57,0.25);
+    }
+
+    .cta .arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: white;
+      color: var(--foreground);
+      border-radius: 50%;
+      font-size: 14px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav { width: calc(100% - 32px); padding: 12px 20px; }
+      .hero { padding: 120px 20px 80px; }
       .claims-grid { grid-template-columns: 1fr; }
-      .verdict-card, .questions-card { padding: 2rem 1.5rem; }
+      .claims-grid .claim:last-child { grid-column: auto; }
+      .bubble { max-width: 90%; }
+      .verdict-card { padding: 40px 24px; }
+      .questions-card { padding: 28px 20px; }
+      .sec-white, .sec-gray, .sec-dark { padding: 80px 20px; }
     }
   </style>
 </head>
 <body>
 
-<!-- HERO -->
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Time Capsule</div>
+  <div class="nav-right">
+    <span>Sealed March 2026</span>
+  </div>
+</nav>
+
+<!-- HERO (light, left-aligned) -->
 <section class="hero">
-  <div class="hero-badge">Time Capsule &mdash; Sealed March 2026</div>
-  <h1>Will Claude Code Survive?</h1>
-  <p>A bold prediction from Mike to David about the future of AI coding tools. To be opened in 5 years.</p>
-  <div class="countdown" id="countdown">
-    <div class="countdown-item"><div class="num" id="cd-y">-</div><div class="unit">Years</div></div>
-    <div class="countdown-item"><div class="num" id="cd-d">-</div><div class="unit">Days</div></div>
-    <div class="countdown-item"><div class="num" id="cd-h">-</div><div class="unit">Hours</div></div>
-    <div class="countdown-item"><div class="num" id="cd-m">-</div><div class="unit">Minutes</div></div>
+  <div class="hero-badge">Time Capsule &mdash; Open March 2031</div>
+  <h1>Will Claude Code survive?</h1>
+  <p class="hero-body">A bold prediction from Mike to David about the future of AI coding tools. Sealed in March 2026, to be revisited in five years.</p>
+  <div class="hero-countdown">
+    <div class="cd-block"><div class="num" id="cd-y">-</div><div class="unit">Years</div></div>
+    <div class="cd-block"><div class="num" id="cd-d">-</div><div class="unit">Days</div></div>
+    <div class="cd-block"><div class="num" id="cd-h">-</div><div class="unit">Hours</div></div>
+    <div class="cd-block"><div class="num" id="cd-m">-</div><div class="unit">Min</div></div>
   </div>
 </section>
 
-<!-- THE MESSAGE -->
-<section class="section-light">
-  <div class="section-inner">
-    <div class="section-label">The Original Message</div>
-    <h2>Sent March 16, 2026 at 6:16 AM</h2>
+<!-- THE MESSAGE (gray bg) -->
+<section class="sec-gray">
+  <div class="sec-inner">
+    <div class="label">The Original Message</div>
+    <h2 class="h2">Sent March 16, 2026</h2>
     <p class="subtitle">Mike texted David a prediction he wanted someone to hold him accountable to in five years.</p>
-
-    <div class="imessage-card">
-      <div class="imessage-header">
-        <div class="imessage-avatar">D</div>
-        <div class="imessage-name">David</div>
+    <div class="msg-card">
+      <div class="msg-head">
+        <div class="msg-avatar">D</div>
+        <div class="msg-name">David</div>
       </div>
-      <div class="imessage-body">
-        <div class="imessage-ts">Yesterday 6:16 AM</div>
-        <div class="bubble">
-          This is a very random take I just need to tell someone smart who in 5 years can share this screenshot.
-        </div>
-        <div class="bubble">
-          Claude will make $200/mo the normal for coding AI. But in 5 years, 2nm chips and optimized smaller models will perform well enough that laptops will justify $5k (as ROI) and Claude code will die.
-        </div>
+      <div class="msg-body">
+        <div class="msg-ts">Yesterday 6:16 AM</div>
+        <div class="bubble">This is a very random take I just need to tell someone smart who in 5 years can share this screenshot.</div>
+        <div class="bubble">Claude will make $200/mo the normal for coding AI. But in 5 years, 2nm chips and optimized smaller models will perform well enough that laptops will justify $5k (as ROI) and Claude code will die.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- THE CLAIMS -->
-<section class="section-dark">
-  <div class="section-inner">
-    <div class="section-label">Breaking It Down</div>
-    <h2>Four testable claims</h2>
+<!-- CLAIMS (dark, 3-col grid) -->
+<section class="sec-dark">
+  <div class="sec-inner">
+    <div class="label">Breaking It Down</div>
+    <h2 class="h2">Four testable claims</h2>
     <p class="subtitle">Each prediction is specific enough to verify when March 2031 rolls around.</p>
-
     <div class="claims-grid">
-      <div class="claim-card">
+      <div class="claim">
         <div class="claim-num">Claim 01</div>
         <h3>$200/mo becomes the standard</h3>
         <div class="quote">"Claude will make $200/mo the normal for coding AI."</div>
         <p>AI coding assistants will converge around a ~$200/month price point as the industry standard.</p>
-        <div class="tbd-tag">TBD &mdash; Check in 2031</div>
       </div>
-
-      <div class="claim-card">
+      <div class="claim">
         <div class="claim-num">Claim 02</div>
         <h3>2nm chips change everything</h3>
         <div class="quote">"2nm chips and optimized smaller models..."</div>
         <p>Semiconductor manufacturing will advance to 2nm or smaller, enabling powerful on-device AI inference.</p>
-        <div class="tbd-tag">TBD &mdash; Check in 2031</div>
       </div>
-
-      <div class="claim-card">
+      <div class="claim">
         <div class="claim-num">Claim 03</div>
         <h3>$5K laptops become worth it</h3>
         <div class="quote">"...laptops will justify $5k (as ROI)"</div>
         <p>Developers will pay premium prices for laptops that run AI models locally, offsetting cloud subscription costs.</p>
-        <div class="tbd-tag">TBD &mdash; Check in 2031</div>
       </div>
-
-      <div class="claim-card">
+      <div class="claim">
         <div class="claim-num">Claim 04</div>
         <h3>Claude Code will die</h3>
         <div class="quote">"...and Claude code will die."</div>
         <p>Cloud-based AI coding tools like Claude Code will become obsolete as on-device alternatives match their capabilities.</p>
-        <div class="tbd-tag">TBD &mdash; Check in 2031</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- THE VERDICT -->
-<section class="section-light">
-  <div class="section-inner">
-    <div class="section-label">The Verdict</div>
-    <h2>To be judged</h2>
-    <p class="subtitle">Five years from the day the message was sent. Come back and see if Mike was right.</p>
+<!-- VERDICT (gray bg) -->
+<section class="sec-gray">
+  <div class="sec-inner">
+    <div class="label">The Verdict</div>
+    <h2 class="h2">To be judged</h2>
+    <p class="subtitle">Come back and see if Mike was right.</p>
 
     <div class="verdict-card">
-      <h3>Open this time capsule on</h3>
-      <div class="date">March 16, 2031</div>
-      <p>Five years from the day Mike sent David the prediction.</p>
+      <div class="vc-label">Open this time capsule on</div>
+      <div class="vc-date">March 16, 2031</div>
+      <div class="vc-sub">Five years from the day Mike sent David the prediction.</div>
     </div>
 
     <div class="questions-card">
@@ -527,27 +535,16 @@
 
 <script>
   const target = new Date('2031-03-16T06:16:00').getTime();
-
   function update() {
     const diff = target - Date.now();
-    if (diff <= 0) {
-      document.getElementById('cd-y').textContent = '0';
-      document.getElementById('cd-d').textContent = '0';
-      document.getElementById('cd-h').textContent = '0';
-      document.getElementById('cd-m').textContent = '0';
-      return;
-    }
+    if (diff <= 0) { ['cd-y','cd-d','cd-h','cd-m'].forEach(id => document.getElementById(id).textContent = '0'); return; }
     const y = Math.floor(diff / (1000*60*60*24*365.25));
     const rem = diff - y*1000*60*60*24*365.25;
-    const d = Math.floor(rem / (1000*60*60*24));
-    const h = Math.floor((rem % (1000*60*60*24)) / (1000*60*60));
-    const m = Math.floor((rem % (1000*60*60)) / (1000*60));
     document.getElementById('cd-y').textContent = y;
-    document.getElementById('cd-d').textContent = d;
-    document.getElementById('cd-h').textContent = h;
-    document.getElementById('cd-m').textContent = m;
+    document.getElementById('cd-d').textContent = Math.floor(rem / (1000*60*60*24));
+    document.getElementById('cd-h').textContent = Math.floor((rem % (1000*60*60*24)) / (1000*60*60));
+    document.getElementById('cd-m').textContent = Math.floor((rem % (1000*60*60)) / (1000*60));
   }
-
   update();
   setInterval(update, 60000);
 </script>
